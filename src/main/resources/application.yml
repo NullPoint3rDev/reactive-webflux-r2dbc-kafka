@@ -1,0 +1,20 @@
+# Defaults for local development; override via env in production.
+spring:
+  application:
+    name: reactive-webflux-r2dbc-kafka
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/reactive_db
+    username: postgres
+    password: postgres
+  kafka:
+    bootstrap-servers: localhost:9092
+
+server:
+  port: 8080
+
+app:
+  kafka:
+    topic:
+      orders: order-events
+    consumer:
+      group-id: reactive-order-service
